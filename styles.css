@@ -667,3 +667,151 @@ footer a {
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================
+   ANIMATED ANNOUNCEMENT BANNER
+   Digital Divine Agency
+   Brand Colors: Navy, Pearl & Gold
+========================================= */
+
+.announcement-strip {
+  position: relative;
+  width: min(540px, 90%);
+  height: 54px;
+  margin: 105px auto 20px;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  border-radius: 50px;
+
+  /* Soft pearl glass background */
+  background: rgba(244, 241, 236, 0.85);
+  border: 1px solid rgba(184, 134, 43, 0.22);
+
+  box-shadow:
+    0 5px 20px rgba(20, 22, 31, 0.06),
+    inset 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* Scrolling track */
+.announcement-track {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+  height: 100%;
+
+  animation: announcement-scroll 24s linear infinite;
+}
+
+/* Gradient announcement content */
+.announcement-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  flex-shrink: 0;
+  gap: 22px;
+
+  min-width: 540px;
+  height: 100%;
+  padding: 0 22px;
+
+  border-radius: 50px;
+
+  /* Digital Divine navy gradient */
+  background: linear-gradient(
+    100deg,
+    #14161F 0%,
+    #252D42 50%,
+    #303B55 100%
+  );
+
+  color: #F4F1EC;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+
+  white-space: nowrap;
+}
+
+/* Gold decorative separators */
+.announcement-dot {
+  color: #E6C26E;
+  font-size: 17px;
+  font-weight: 700;
+
+  text-shadow: 0 0 8px rgba(230, 194, 110, 0.3);
+}
+
+/* Pause animation on hover */
+.announcement-strip:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+/* Continuous scrolling animation */
+@keyframes announcement-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero spacing */
+.hero {
+  padding-top: 1.5rem;
+}
+
+/* =========================================
+   RESPONSIVE ANNOUNCEMENT BANNER
+========================================= */
+
+@media (max-width: 768px) {
+  .announcement-strip {
+    width: 88%;
+    height: 48px;
+    margin-top: 100px;
+    margin-bottom: 16px;
+  }
+
+  .announcement-content {
+    min-width: 420px;
+    gap: 15px;
+    padding: 0 18px;
+
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 1rem;
+  }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+  .announcement-strip {
+    width: 92%;
+    height: 44px;
+  }
+
+  .announcement-content {
+    min-width: 380px;
+    gap: 12px;
+    font-size: 11px;
+  }
+}
+
+/* Accessibility: reduce motion when requested */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+  }
+}
