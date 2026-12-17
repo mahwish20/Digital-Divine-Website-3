@@ -74,10 +74,10 @@ html {
     scroll-behavior: smooth;
 }
 .brand img {
-    width: 10px;
-    height: 10px;
+    width: 35px;
+    height: 35px;
     object-fit: contain;
-    display: block;
+    max-width: 35px;
 }
 
 .brand {
