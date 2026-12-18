@@ -736,12 +736,14 @@ footer a {
 
     border-radius: 50px;
 
-    background: linear-gradient(
-        100deg,
-        #717cb0,
-        #0b0d15,
-        #37393f
-    );
+
+    background: #64367d;
+background: linear-gradient(
+    90deg,
+     rgba(100, 54, 125, 1) 0%, 
+     rgba(9, 9, 121, 1) 52%, 
+     rgba(0, 212, 255, 1) 100%
+     );
 
     color: #F4F1EC;
 
