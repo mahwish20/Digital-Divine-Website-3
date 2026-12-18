@@ -738,9 +738,9 @@ footer a {
 
     background: linear-gradient(
         100deg,
-        #14161F,
-        #14161F,
-        #14161F
+        #717cb0,
+        #0b0d15,
+        #37393f
     );
 
     color: #F4F1EC;
@@ -756,7 +756,7 @@ footer a {
 .announcement-strip .announcement-content span {
     flex-shrink: 0;
     color: #F4F1EC;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* Gold separators */
