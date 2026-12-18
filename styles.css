@@ -674,76 +674,99 @@ footer a {
 
 
 /* =========================================
-   ANIMATED ANNOUNCEMENT BANNER
-   Digital Divine Agency — Pearl, Navy & Gold
+   ANIMATED RUNNING ANNOUNCEMENT BANNER
+   Digital Divine Agency
 ========================================= */
 
 .announcement-strip {
-    display: block;
+    display: block !important;
     position: relative;
-    width: min(540px, 90%);
-    height: 54px;
-    margin: 105px auto 18px;
-    padding: 5px;
 
-    overflow: hidden;
+    width: min(680px, calc(100% - 32px)) !important;
+    height: 48px !important;
+
+    margin: 105px auto 18px !important;
+    padding: 4px !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(184, 134, 43, 0.35);
     border-radius: 50px;
 
-    background: rgba(244, 241, 236, 0.88);
-    border: 1px solid rgba(184, 134, 43, 0.25);
+    background: rgba(244, 241, 236, 0.9);
 
     box-shadow:
-        0 5px 20px rgba(20, 22, 31, 0.07),
-        inset 0 1px 3px rgba(255, 255, 255, 0.9);
+        0 5px 18px rgba(20, 22, 31, 0.07),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8);
 }
 
-.announcement-track {
-    display: flex;
+/* Moving track */
+.announcement-strip .announcement-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
     align-items: center;
-    width: max-content;
+
+    width: max-content !important;
     height: 100%;
 
-    animation: announcement-scroll 24s linear infinite;
+    gap: 0 !important;
+
+    animation: announcement-scroll 22s linear infinite !important;
     will-change: transform;
 }
 
-.announcement-content {
-    display: flex;
+/* Each message group */
+.announcement-strip .announcement-content {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+
     align-items: center;
     justify-content: space-around;
-    flex: 0 0 540px;
-    gap: 18px;
 
+    width: max-content !important;
+    min-width: max-content !important;
     height: 100%;
-    padding: 0 20px;
+
+    gap: 22px;
+    padding: 0 24px;
+
     border-radius: 50px;
 
     background: linear-gradient(
         100deg,
-        #14161F 0%,
-        #252D42 55%,
-        #303B55 100%
-    );
+        #14161F,
+        #252D42,
+        #303B55
+    ) !important;
 
-    color: #F4F1EC;
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-size: 13px;
+    color: #F4F1EC !important;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px !important;
     font-weight: 600;
-    letter-spacing: 0.2px;
-    white-space: nowrap;
+    line-height: 1;
+
+    white-space: nowrap !important;
 }
 
-.announcement-dot {
-    color: #E6C26E;
-    font-size: 17px;
-    font-weight: 700;
-    text-shadow: 0 0 8px rgba(230, 194, 110, 0.3);
+/* Text */
+.announcement-strip .announcement-content span {
+    display: inline-block;
+    flex-shrink: 0;
+
+    color: #F4F1EC !important;
+    font-size: 14px !important;
 }
 
-.announcement-strip:hover .announcement-track {
-    animation-play-state: paused;
+/* Gold separators */
+.announcement-strip .announcement-dot {
+    color: #E6C26E !important;
+    font-size: 17px !important;
 }
 
+/* Continuous scrolling */
 @keyframes announcement-scroll {
     from {
         transform: translateX(0);
@@ -754,158 +777,32 @@ footer a {
     }
 }
 
-/* =========================================
-   HERO IMAGE POSITION
-========================================= */
-
-/* The network map follows the announcement banner */
-.hero {
-    padding: 0 0 4rem;
+/* Pause on hover */
+.announcement-strip:hover .announcement-track {
+    animation-play-state: paused !important;
 }
 
-.hero > .container-fluid {
-    margin: 0;
-    padding: 0;
-}
-
-.hero > .container-fluid > img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* =========================================
-   ANNOUNCEMENT — TABLET & MOBILE
-========================================= */
-
+/* Mobile */
 @media (max-width: 768px) {
     .announcement-strip {
-        width: 88%;
-        height: 48px;
-        margin-top: 100px;
-        margin-bottom: 15px;
+        width: calc(100% - 28px) !important;
+        height: 44px !important;
+        margin-top: 92px !important;
     }
 
-    .announcement-content {
-        flex-basis: 440px;
+    .announcement-strip .announcement-content {
         gap: 15px;
         padding: 0 18px;
-        font-size: 12px;
+    }
+
+    .announcement-strip .announcement-content span {
+        font-size: 12px !important;
     }
 }
 
-@media (max-width: 480px) {
-    .announcement-strip {
-        width: 92%;
-        height: 44px;
-    }
-
-    .announcement-content {
-        flex-basis: 400px;
-        gap: 12px;
-        font-size: 11px;
-    }
-}
-
-/* Respect reduced-motion preferences */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    .announcement-track {
-        animation: none;
-    }
-}
-
-/* =========================================
-   FIXED GLASS NAVBAR
-   Digital Divine Agency
-========================================= */
-
-.nav {
-    position: fixed !important;
-    top: 12px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-
-    width: min(94%, 1350px) !important;
-    max-width: 1350px;
-    min-height: 75px;
-
-    margin: 0 !important;
-    padding: 12px 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    z-index: 9999;
-
-    /* Glass effect */
-    background: rgba(255, 255, 255, 0.68) !important;
-    backdrop-filter: blur(24px) saturate(170%);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
-
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 50px;
-
-    box-shadow:
-        0 8px 32px rgba(20, 22, 31, 0.09),
-        inset 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-/* Logo and agency name */
-.nav .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: #14161F !important;
-    text-decoration: none;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.nav .brand img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
-
-/* Navigation links */
-.nav .links {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-}
-
-.nav .links a {
-    color: #14161F;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.25s ease;
-}
-
-.nav .links a:hover {
-    color: #B8862B;
-}
-
-/* Connect button */
-.nav .btn-call {
-    flex-shrink: 0;
-}
-
-/* =========================================
-   RESPONSIVE NAVBAR
-========================================= */
-
-@media (max-width: 768px) {
-    .nav {
-        width: 94% !important;
-        min-height: 65px;
-        padding: 10px 18px;
-        border-radius: 35px;
-    }
-
-    .nav .brand img {
-        width: 34px;
-        height: 34px;
+    .announcement-strip .announcement-track {
+        animation-duration: 40s !important;
     }
 }
