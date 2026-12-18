@@ -813,3 +813,99 @@ footer a {
         animation: none;
     }
 }
+
+/* =========================================
+   FIXED GLASS NAVBAR
+   Digital Divine Agency
+========================================= */
+
+.nav {
+    position: fixed !important;
+    top: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+
+    width: min(94%, 1350px) !important;
+    max-width: 1350px;
+    min-height: 75px;
+
+    margin: 0 !important;
+    padding: 12px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 9999;
+
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 32px rgba(20, 22, 31, 0.09),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Logo and agency name */
+.nav .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #14161F !important;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav .brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* Navigation links */
+.nav .links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav .links a {
+    color: #14161F;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.nav .links a:hover {
+    color: #B8862B;
+}
+
+/* Connect button */
+.nav .btn-call {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   RESPONSIVE NAVBAR
+========================================= */
+
+@media (max-width: 768px) {
+    .nav {
+        width: 94% !important;
+        min-height: 65px;
+        padding: 10px 18px;
+        border-radius: 35px;
+    }
+
+    .nav .brand img {
+        width: 34px;
+        height: 34px;
+    }
+}
